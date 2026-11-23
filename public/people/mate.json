@@ -1,0 +1,45 @@
+{
+ "tall": 1.779,
+ "clips": {
+  "idle": {
+   "seconds": 1.333
+  },
+  "walk": {
+   "seconds": 0.8,
+   "speed": 2.553
+  },
+  "walkBack": {
+   "seconds": 1.033,
+   "speed": 1.373
+  },
+  "run": {
+   "seconds": 0.5,
+   "speed": 4.827
+  },
+  "runBack": {
+   "seconds": 0.533,
+   "speed": 3.236
+  },
+  "strafe": {
+   "seconds": 0.567,
+   "speed": 2.096
+  },
+  "kneel": {
+   "seconds": 1.0
+  },
+  "kneelIdle": {
+   "seconds": 3.8
+  },
+  "stand": {
+   "seconds": 1.367
+  },
+  "down": {
+   "seconds": 3.633
+  },
+  "hurt": {
+   "seconds": 6.033
+  }
+ },
+ "hand": "mixamorigRightHand",
+ "character": "Swat"
+}

@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Builds and what they need. Builds go in a release, not in the repo.
+/dist/
+/dist-try/
+node_modules/
+/.rig/
+
+# Stills and sheets the tools write
+/shots/
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+
+# Files you add yourself from MISSING_ASSETS.md: their terms allow them in your game, not in a repo.
+# If you replace them with files you may share (CC0, CC BY, your own), take their lines out.
+/megascans/
+/assets/megascans/
+/public/tex/megascans/
+/public/tex-half/megascans/
+/public/scene-night/scans.glb
+/public/scene-night/scans-half.glb
+/public/scene/
+/build/
+/public/people/*.glb
+/public/audio/

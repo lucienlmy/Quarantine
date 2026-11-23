@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- The others' hands on their pistol, looked at closely in plain light: the figure and the pistol by themselves, posed
+     by the same code as the game (src/matehold.js). Served by Vite (npx vite --port 5598), at /tools/hands.html.
+     Drag to go round, wheel to come nearer. tools/hands-shots.mjs takes stills of it. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Hands</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #8d9299; overflow: hidden; font: 12px/1.4 ui-monospace, monospace; color: #111; }
+      #say { position: fixed; left: 10px; top: 8px; white-space: pre; pointer-events: none; }
+      #bar { position: fixed; left: 10px; bottom: 10px; display: flex; gap: 6px; flex-wrap: wrap; max-width: 96vw; }
+      button { font: inherit; padding: 3px 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="say"></div>
+    <div id="bar"></div>
+    <script type="module" src="./hands-view.js"></script>
+  </body>
+</html>

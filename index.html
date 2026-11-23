@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quarantine</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+      canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+      /* the camera switching itself on, while the place is made (src/boot.js) */
+      #boot { position: fixed; inset: 0; z-index: 30; background: #000; display: grid; align-content: center; justify-content: start; padding-left: 6.7vw; color: rgba(255, 255, 255, 0.82); font: 600 clamp(11px, 1.25vw, 19px) / 1.7 ui-monospace, Consolas, 'Courier New', monospace; letter-spacing: 0.1em; transition: opacity 1.6s ease-out; }
+      #boot.gone { opacity: 0; pointer-events: none; }
+      #boot pre { margin: 0; font: inherit; white-space: pre; filter: blur(0.35px); text-shadow: 0 0 7px rgba(255, 255, 255, 0.22); }
+      #boot .warn { color: #e6b455; }
+      #boot .bar { letter-spacing: 0; }
+      #boot .rest { opacity: 0.16; }
+      #boot-ask { display: none; margin-top: 0.4em; filter: blur(0.35px); animation: blink 1.1s steps(2, start) infinite; }
+      #boot.ask #boot-ask { display: block; }
+      @keyframes blink { to { visibility: hidden; } }
+      /* the title and the menus, in the camera's own lettering (src/menu.js) */
+      #osd { position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity 0.6s; color: rgba(255, 255, 255, 0.86); font: 600 clamp(11px, 1.25vw, 19px) / 1.25 ui-monospace, Consolas, 'Courier New', monospace; letter-spacing: 0.06em; text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 0 1px #000; user-select: none; }
+      #osd.shown { opacity: 1; }
+      #osd::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.3) 34%, rgba(0, 0, 0, 0) 62%); }
+      #osd > div { position: absolute; left: 6.7vw; filter: blur(0.35px); }
+      #osd #osd-name { top: 30vh; left: 6.5vw; display: none; font-size: 5.2em; font-weight: 700; letter-spacing: 0.2em; text-shadow: -0.028em 0 rgba(255, 70, 50, 0.38), 0.028em 0 rgba(70, 170, 255, 0.38), 0 0 2px rgba(0, 0, 0, 0.9); }
+      #osd-sub { top: calc(30vh + 8.2em); display: none; font-size: 0.82em; letter-spacing: 0.22em; opacity: 0.6; }
+      #osd.big #osd-name, #osd.big #osd-sub { display: block; }
+      #osd-head { top: 23vh; font-size: 1.5em; letter-spacing: 0.22em; }
+      #osd-list { top: 31vh; font-size: 1.12em; line-height: 2.05; letter-spacing: 0.14em; }
+      #osd.big #osd-list { top: max(53vh, calc(30vh + 11em)); }
+      #osd .row { display: table; padding: 0 0.7em 0 0.35em; opacity: 0.62; white-space: nowrap; cursor: default; }
+      #osd.shown .row { pointer-events: auto; }
+      #osd .row.on { opacity: 1; background: rgba(255, 255, 255, 0.9); color: #080808; text-shadow: none; }
+      #osd .lab { display: inline-block; }
+      #osd .row.set .lab { min-width: 13.5em; }
+      #osd .bar { display: inline-block; width: 9em; height: 0.62em; margin-right: 0.8em; border: 1px solid currentColor; }
+      #osd .bar i { display: block; height: 100%; background: currentColor; }
+      #osd .num { display: inline-block; min-width: 2.2em; }
+      #osd .lines { margin-bottom: 1.1em; font-size: 0.9em; line-height: 1.75; }
+      #osd .lines .lab { min-width: 13.5em; opacity: 0.55; }
+      #osd-foot { bottom: 7vh; font-size: 0.78em; letter-spacing: 0.16em; opacity: 0.5; }
+      #unit .rec { color: #e0281e; }
+      .menu #score, .menu #prompt, .menu #hit, .menus #hint { display: none; }
+      /* the footage held still: greyed, lined, and a band going slowly up it */
+      #tape { position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: 0; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.2) 2px 3px); overflow: hidden; }
+      #tape::after { content: ''; position: absolute; left: 0; right: 0; top: 104vh; height: 9vh; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.06) 40%, rgba(255, 255, 255, 0.11) 52%, rgba(255, 255, 255, 0)); }
+      .paused #tape { opacity: 1; }
+      .paused #tape::after { animation: band 6.5s linear infinite; }
+      .paused canvas { filter: saturate(0.3) brightness(0.78) contrast(1.05) blur(1.1px); }
+      @keyframes band { to { top: -12vh; } }
+      .overlay { position: fixed; color: rgba(255, 255, 255, 0.86); font: 600 clamp(11px, 1.25vw, 19px) / 1.25 ui-monospace, Consolas, 'Courier New', monospace; letter-spacing: 0.04em; text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 0 1px #000; pointer-events: none; opacity: 0; filter: blur(0.35px); }
+      .ready .overlay { opacity: 1; }
+      #stamp { right: 6.5vw; top: 5.5vh; text-align: right; }
+      #unit { right: 6.5vw; top: calc(5.5vh + 1.4em); text-align: right; }
+      #stage { right: 6.5vw; top: calc(5.5vh + 2.8em); text-align: right; }
+      #mates { right: 6.5vw; top: calc(5.5vh + 4.6em); text-align: right; white-space: pre; font-size: clamp(10px, 1.05vw, 16px); opacity: 0.8; }
+      #mates .down { color: #e0281e; }
+      .menu #mates { display: none; }
+      #score { right: 6.5vw; bottom: 7vh; text-align: right; white-space: pre; }
+      #prompt { left: 0; right: 0; bottom: 38vh; text-align: center; }
+      #prompt.no { color: #e0281e; }
+      #prompt.got { color: #fff; text-shadow: 0 0 12px rgba(255, 255, 255, 0.55); }
+      #score .low { color: #e6b455; }
+      #score .out { color: #e0281e; }
+      #score .took { color: #fff; text-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 2px #000; }
+      #hint { position: fixed; left: 0; right: 0; bottom: 9vh; text-align: center; color: rgba(255, 255, 255, 0.8); font: 13px/1.5 system-ui, sans-serif; text-shadow: 0 1px 3px #000; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+      .ready #hint { opacity: 1; }
+      .playing #hint { opacity: 0; }
+      #hit { position: fixed; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; pointer-events: none; opacity: 0; stroke: rgba(255, 255, 255, 0.92); stroke-width: 2.2; stroke-linecap: square; fill: none; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)); }
+      #hit.on { opacity: 1; }
+      #hit.head { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
+      #hit.kill { stroke: #e0281e; stroke-width: 3; }
+      #end { position: fixed; inset: 0; display: grid; place-content: center; gap: 1.2em; text-align: center; background: #000; color: rgba(255, 255, 255, 0.86); font: 600 clamp(11px, 1.25vw, 19px) / 1.25 ui-monospace, Consolas, 'Courier New', monospace; letter-spacing: 0.08em; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+      #end.shown { opacity: 1; transition: opacity 2.2s; }
+      #end-wave { font-size: 2.6em; }
+      #end-again { opacity: 0.55; }
+      #end-team { white-space: pre; line-height: 1.7; opacity: 0.8; }
+      #end-team:empty { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="boot"><pre id="boot-text">UNIT 4417 · CAM 2
+FIRMWARE 2.1.7
+
+SENSOR ............ </pre><div id="boot-ask">▶ PRESS ANY BUTTON</div></div>
+    <div id="tape"></div>
+    <div id="osd"><div id="osd-name"></div><div id="osd-sub"></div><div id="osd-head"></div><div id="osd-list"></div><div id="osd-foot"></div></div>
+    <div id="stamp" class="overlay"></div>
+    <div id="unit" class="overlay">CAM 2 · UNIT 4417 ●</div>
+    <div id="stage" class="overlay"></div>
+    <div id="mates" class="overlay"></div>
+    <div id="score" class="overlay"></div>
+    <div id="prompt" class="overlay"></div>
+    <svg id="hit" viewBox="-12 -12 24 24"><path d="M-10-10L-4.5-4.5M10-10L4.5-4.5M-10 10L-4.5 4.5M10 10L4.5 4.5" /></svg>
+    <div id="end"><div id="end-wave"></div><div id="end-best"></div><div id="end-team"></div><div id="end-again">X · AGAIN</div></div>
+    <div id="hint">Click to look · W A S D to walk · Shift to hurry · Q E to lean (tap to stay leaned) · Left mouse to fire · Right mouse to aim · R to reload · F for the torch · Z for zombies (X to meet them again) · C for the target course (T starts a timed run) · N for night or day · M to mute<br />Controller: sticks to walk and look · L2 aim · R2 fire · Square reload · Triangle torch · L1 R1 lean · L3 hurry · Share target course, then timed run</div>
+    <script>
+      // the page is the game (as Patch opens it: by itself, or with ?patch-test=1); ?game is the night, with them in it
+      {
+        const q = new URLSearchParams(location.search);
+        // (anything but a walk round the place as it stands, which is asked for by name: ?day, ?night, ?zombies, ?course)
+        if (!['day', 'night', 'zombies', 'course', 'game'].some((k) => q.has(k))) q.set('game', '');
+        if (q.has('game') && !(q.has('night') && q.has('zombies'))) {
+          q.set('night', '');
+          q.set('zombies', '');
+          history.replaceState(null, '', `?${q.toString().replace(/=(&|$)/g, '$1')}`);
+        }
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

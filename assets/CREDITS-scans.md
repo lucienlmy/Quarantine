@@ -1,0 +1,31 @@
+
+## Scans (CC BY 4.0, from Sketchfab; cut down and relit for this scene)
+
+- "Miscellaneous furniture - scaned assets" by Léonard_Doye / Leoskateman (https://sketchfab.com/3d-models/miscellaneous-furniture-scaned-assets-eed814ac68534146982388dd1a603a06), CC Attribution.
+- "Dirty plaster wall with rusty door" by Оrрндп ЯТG (https://sketchfab.com/3d-models/dirty-plaster-wall-with-rusty-door-06b7fb820376456699ee6224b80a6f0c), CC Attribution.
+- "Cardboard construction debris" by Оrрндп ЯТG (https://sketchfab.com/3d-models/cardboard-construction-debris-1a7f44f9202e42c9bb11d5a53eee441e), CC Attribution.
+- "Set of 4 Concrete rubble chunks" by matousekfoto (https://sketchfab.com/3d-models/set-of-4-concrete-rubble-chunks-0d654a6e33624665ad20c5191f5d9d95), CC Attribution.
+- "(Free) Graffiti Walls Collection" by Léonard_Doye / Leoskateman (https://sketchfab.com/3d-models/free-graffiti-walls-collection-eb82f8aac6de497a92f93444f1332952), CC Attribution. Ten pieces of lettering cut from its photographs (`assets/pieces.jpg`). The lettering itself is the work of the unnamed writers who painted those walls.
+- "animated pistol" by DJMaesen (bumstrum) (https://sketchfab.com/3d-models/animated-pistol-bd896167e7ca44f19597d3afe6a8d83f), CC BY 4.0. The arms and pistol: textures saved as JPEG, the sleeves and gloves made less glossy.
+- "Shooting Target Set" by HippoStance (https://sketchfab.com/3d-models/shooting-target-set-ba8282fc05e044a187f556ef14c3ee26), CC BY 4.0. The course: its steel plates, popper, plate rack, gong and cardboard target, placed and relit for this scene, with wear and old strikes added.
+- "Zombie (Male 1)" (https://sketchfab.com/3d-models/zombie-male-1-f40dda49b8b94f2faedf58679f676763) and "Zombie (Female 1)" (https://sketchfab.com/3d-models/zombie-female-1-ce037bf3c08e40eea92df46e4ec32b16) by martinezequielgorno, CC BY 4.0. The two figures of the zombie trial: bound to a skeleton and given motion here, their gloss removed.
+- The figures' motion (standing, walking, striking, being hit, dying) is motion capture from Mixamo, used inside the build only and never passed on as files.
+- The other officers, seen with others in the building (`public/people/mate.glb`, made by `tools/rig_mate.py`): the character "Swat" and motions of the "Pistol/Handgun Locomotion Pack", with one fall from the "Survival" set and one idle from the "Male Injured Pack", all from Mixamo (Adobe), used inside the build only and never passed on as files.
+- "Bedframe" by zmodpix (https://sketchfab.com/3d-models/bedframe-e83bf5904728474582265eab4566b85f), CC Attribution. Two beds in the ward.
+- "Old hospital bed (PBR|GR)" by tris.blend (tris09) (https://sketchfab.com/3d-models/old-hospital-bed-pbrgr-3b2ccb0cc5fc4dda8c929300ccd3d49c), CC Attribution. The made-up bed in the ward.
+- "Hospital asset: IV drip and IV-pole" by Cécile Amstad (c.m.a) (https://sketchfab.com/3d-models/hospital-asset-iv-drip-and-iv-pole-c581e147fad94beb8f333b57c24024e8), CC Attribution. The drip stand.
+- "Piano Stool 3D Scan" by grafi (zdenkoroman) (https://sketchfab.com/3d-models/piano-stool-3d-scan-b65f907196434f32b69df6c9359896e8), CC Attribution. The stool in the ward.
+- "PB154 Bucket Mid" by SCANIMAT (scanimat) (https://sketchfab.com/3d-models/pb154-bucket-mid-38b7db04e49e4cd996ab1e55b9af0b96), CC Attribution. The bucket.
+- "Metal Painted Rusty Wardrobe Lockers" by Ottto3d (Ottto3ds) (https://sketchfab.com/3d-models/metal-painted-rusty-wardrobe-lockers-f2a7e2593f884ae4bb6aa59c575b2dc4), CC Attribution. The lockers in the ward.
+- "Old Rusty Wheelchair" by crow (crow.bite) (https://sketchfab.com/3d-models/old-rusty-wheelchair-86e45b2370d547db959b95ed02f9dbf9), CC Attribution. The wheelchair in the back corridor.
+- "Oxygen Cylinder" by Alexander Troianovskyi (AlexOlTroi) (https://sketchfab.com/3d-models/oxygen-cylinder-e7419671f8124cab870d7a1a4d68b180), CC Attribution. The cylinder in the chamber.
+- "Old Distribution Panel" by ImaGinary15 (https://sketchfab.com/3d-models/old-distribution-panel-06a4e648e792439e96884eea643a2dca), CC Attribution. The fuse board in the chamber, with fewer faces.
+- "Industrial Power Switch" by cashgarman (https://sketchfab.com/3d-models/industrial-power-switch-288154df3ce548ccaad2f78b7e072d52), CC Attribution. The power's switch: stood up on the wall, with fewer faces, its maker's mark painted over.
+- "Long dirty reinforced concrete fence" by Оrрндп ЯТG (orphanrtg) (https://sketchfab.com/3d-models/long-dirty-reinforced-concrete-fence-7353556221504d4fbee635f9e80c552b), CC Attribution. The yard's north fence, with fewer faces.
+- "Classic reinforced concrete fence" by Оrрндп ЯТG (orphanrtg) (https://sketchfab.com/3d-models/classic-reinforced-concrete-fence-ba665a1b019f411980f679448197fbd8), CC Attribution. The yard's east fence, with fewer faces.
+- "Burnt Car" by robertmasiboda (https://sketchfab.com/3d-models/burnt-car-a588154a74a64bdd92024cbeee0aef43), CC Attribution. The burnt-out car in the yard, with fewer faces.
+- "Old tin barrel" by 3dhdscan (https://sketchfab.com/3d-models/old-tin-barrel-20f1ebee339a4b46b9e547782e2aaba9), CC Attribution. The drums by the shed.
+- "Pile of Old Tires" by Оrрндп ЯТG (orphanrtg) (https://sketchfab.com/3d-models/pile-of-old-tires-3ee27bba4aa7400aac276fb07d47cb21), CC Attribution. The heap of tyres, with fewer faces.
+- "Concrete scan No. 3" by 3Dystopia (Dystopia) (https://sketchfab.com/3d-models/concrete-scan-no-3-7cc00f75d1574d34b22b6327b41a92f0), CC Attribution. The lump of concrete in the yard.
+- "Ammo Box" by DanKit (Poly Haven, https://polyhaven.com/a/ammo_box), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file. The tins of ammunition.
+- "Wooden Military Crate" by Prabhjinder Singh (Poly Haven, https://polyhaven.com/a/wooden_military_crate), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, simplified LODs added. The crates the pistol's improvements are in.

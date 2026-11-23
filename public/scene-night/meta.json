@@ -1,0 +1,1389 @@
+{
+ "sunDir": [
+  0.2006026953458786,
+  0.7221697568893433,
+  -0.6619889140129089
+ ],
+ "sunScale": 0.011475770734250546,
+ "sunColour": [
+  0.5720610618591309,
+  0.7129586338996887,
+  0.9387134313583374
+ ],
+ "vertScale": 0.041933417320251465,
+ "sky": [
+  0.0105,
+  0.015750000000000004,
+  0.035
+ ],
+ "night": true,
+ "materials": {
+  "wall": {
+   "folder": "megascans/plaster",
+   "stem": "plaster",
+   "tile": 2.0,
+   "tint": [
+    1.1,
+    1.09,
+    1.06
+   ]
+  },
+  "room": {
+   "folder": "megascans/brickPlaster",
+   "stem": "brickPlaster",
+   "tile": 1.0,
+   "tint": [
+    0.95,
+    0.93,
+    0.9
+   ]
+  },
+  "ceiling": {
+   "folder": "wornPlasterWall",
+   "stem": "worn_plaster_wall",
+   "tile": 3.0,
+   "tint": [
+    1.0,
+    1.0,
+    0.98
+   ]
+  },
+  "soffit": {
+   "folder": "megascans/plaster",
+   "stem": "plaster",
+   "tile": 2.0,
+   "tint": [
+    1.0,
+    0.99,
+    0.97
+   ]
+  },
+  "tiles": {
+   "folder": "megascans/tilesTrampled",
+   "stem": "tilesTrampled",
+   "tile": 2.0,
+   "tint": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "slab": {
+   "folder": "megascans/concrete",
+   "stem": "concrete",
+   "tile": 1.0,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "stair": {
+   "folder": "megascans/concrete",
+   "stem": "concrete",
+   "tile": 1.0,
+   "tint": [
+    1.3,
+    1.29,
+    1.26
+   ]
+  },
+  "debris": {
+   "folder": "concreteDebris",
+   "stem": "concrete_debris",
+   "tile": 1.4,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "lampout": {
+   "folder": "rustyPaintedMetal",
+   "stem": "rusty_painted_metal",
+   "tile": 0.6,
+   "tint": [
+    0.42,
+    0.5,
+    0.46
+   ]
+  },
+  "lampin": {
+   "folder": "whitePlasterRough01",
+   "stem": "white_plaster_rough_01",
+   "tile": 0.5,
+   "tint": [
+    0.82,
+    0.8,
+    0.72
+   ]
+  },
+  "brickbits": {
+   "folder": "concreteDebris",
+   "stem": "concrete_debris",
+   "tile": 1.4,
+   "tint": [
+    0.78,
+    0.5,
+    0.42
+   ]
+  },
+  "metal": {
+   "folder": "rustyPaintedMetal",
+   "stem": "rusty_painted_metal",
+   "tile": 1.0,
+   "tint": [
+    0.46,
+    0.56,
+    0.55
+   ]
+  },
+  "timber": {
+   "folder": "weatheredPeelingTimber",
+   "stem": "weathered_peeling_timber",
+   "tile": 0.7,
+   "tint": [
+    0.6,
+    0.58,
+    0.55
+   ]
+  },
+  "radiator": {
+   "folder": "whitePlasterRough01",
+   "stem": "white_plaster_rough_01",
+   "tile": 0.8,
+   "tint": [
+    0.85,
+    0.83,
+    0.76
+   ]
+  },
+  "planks": {
+   "folder": "wornPlanks",
+   "stem": "worn_planks",
+   "tile": 1.2,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "facade": {
+   "folder": "damagedPlaster",
+   "stem": "damaged_plaster",
+   "tile": 3.5,
+   "tint": [
+    1.0,
+    0.98,
+    0.95
+   ]
+  },
+  "chamberwall": {
+   "folder": "megascans/flaked",
+   "stem": "flaked",
+   "tile": 2.0,
+   "tint": [
+    1.0,
+    1.0,
+    0.98
+   ]
+  },
+  "labtile": {
+   "folder": "megascans/tiles",
+   "stem": "tiles",
+   "tile": 2.0,
+   "tint": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "paper": {
+   "folder": "wornPlasterWall",
+   "stem": "worn_plaster_wall",
+   "tile": 2.4,
+   "tint": [
+    1.5,
+    1.45,
+    1.3
+   ]
+  },
+  "cable": {
+   "folder": "rustyPaintedMetal",
+   "stem": "rusty_painted_metal",
+   "tile": 1.0,
+   "tint": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  "doorwood": {
+   "folder": "weatheredPeelingTimber",
+   "stem": "weathered_peeling_timber",
+   "tile": 1.0,
+   "tint": [
+    0.86,
+    0.84,
+    0.8
+   ]
+  },
+  "shutter": {
+   "folder": "rustedShutter",
+   "stem": "rusted_shutter",
+   "tile": 1.8,
+   "tint": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "steeldoor": {
+   "folder": "greenMetalRust",
+   "stem": "green_metal_rust",
+   "tile": 1.0,
+   "tint": [
+    0.62,
+    0.62,
+    0.6
+   ]
+  },
+  "iron": {
+   "folder": "rustyPaintedMetal",
+   "stem": "rusty_painted_metal",
+   "tile": 0.6,
+   "tint": [
+    0.17,
+    0.16,
+    0.15
+   ]
+  },
+  "yard": {
+   "folder": "concreteFloorDamaged01",
+   "stem": "concrete_floor_damaged_01",
+   "tile": 2.5,
+   "tint": [
+    0.62,
+    0.61,
+    0.58
+   ]
+  },
+  "brick": {
+   "folder": "factoryBrick",
+   "stem": "factory_brick",
+   "tile": 1.0,
+   "tint": [
+    0.7,
+    0.67,
+    0.64
+   ]
+  },
+  "outwall": {
+   "folder": "megascans/brickPlaster",
+   "stem": "brickPlaster",
+   "tile": 1.0,
+   "tint": [
+    0.74,
+    0.72,
+    0.68
+   ]
+  },
+  "roofiron": {
+   "folder": "rustyCorrugatedIron",
+   "stem": "rusty_corrugated_iron",
+   "tile": 2.0,
+   "tint": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "pvc": {
+   "folder": "whitePlasterRough01",
+   "stem": "white_plaster_rough_01",
+   "tile": 0.6,
+   "tint": [
+    0.4,
+    0.39,
+    0.35
+   ]
+  },
+  "flex": {
+   "folder": "rustyPaintedMetal",
+   "stem": "rusty_painted_metal",
+   "tile": 0.5,
+   "tint": [
+    0.2,
+    0.16,
+    0.12
+   ]
+  },
+  "bakelite": {
+   "folder": "rustyPaintedMetal",
+   "stem": "rusty_painted_metal",
+   "tile": 0.4,
+   "tint": [
+    0.15,
+    0.11,
+    0.08
+   ]
+  },
+  "leverred": {
+   "folder": "whitePlasterRough01",
+   "stem": "white_plaster_rough_01",
+   "tile": 0.5,
+   "tint": [
+    0.6,
+    0.065,
+    0.05
+   ]
+  },
+  "carton": {
+   "folder": "whitePlasterRough01",
+   "stem": "white_plaster_rough_01",
+   "tile": 0.5,
+   "tint": [
+    0.5,
+    0.39,
+    0.26
+   ]
+  },
+  "brass": {
+   "folder": "whitePlasterRough01",
+   "stem": "white_plaster_rough_01",
+   "tile": 0.3,
+   "tint": [
+    0.78,
+    0.56,
+    0.2
+   ]
+  },
+  "canvas": {
+   "folder": "whitePlasterRough01",
+   "stem": "white_plaster_rough_01",
+   "tile": 0.3,
+   "tint": [
+    0.3,
+    0.33,
+    0.2
+   ]
+  }
+ },
+ "bounceSize": 1524,
+ "windows": [
+  [
+   0,
+   -1.2,
+   2.5,
+   2.0,
+   4.2,
+   0.95,
+   2.55,
+   0,
+   14.3
+  ],
+  [
+   0,
+   -1.2,
+   2.5,
+   5.6,
+   7.8,
+   0.95,
+   2.55,
+   0,
+   14.3
+  ],
+  [
+   0,
+   -1.2,
+   2.5,
+   9.2,
+   11.4,
+   0.95,
+   2.55,
+   0,
+   14.3
+  ],
+  [
+   1,
+   19.3,
+   5.1,
+   -2.7,
+   -0.6,
+   2.5,
+   5.3,
+   -3,
+   3
+  ],
+  [
+   0,
+   -3.0,
+   6.1,
+   15.2,
+   17.2,
+   4.0,
+   5.6,
+   14.3,
+   19.3
+  ],
+  [
+   0,
+   7.5,
+   2.2,
+   15.0,
+   17.0,
+   0.95,
+   2.55,
+   -2.6,
+   19.3
+  ],
+  [
+   0,
+   7.5,
+   2.2,
+   -1.9,
+   0.3,
+   0.95,
+   2.55,
+   -2.6,
+   19.3
+  ],
+  [
+   0,
+   11.3,
+   3.5,
+   3.6,
+   5.4,
+   1.0,
+   2.4,
+   2.0,
+   9.5
+  ],
+  [
+   0,
+   11.3,
+   3.5,
+   6.6,
+   8.4,
+   1.0,
+   2.4,
+   2.0,
+   9.5
+  ],
+  [
+   1,
+   -2.6,
+   2.2,
+   1.4,
+   3.2,
+   0.95,
+   2.55,
+   -1.2,
+   7.5
+  ]
+ ],
+ "start": [
+  1.3,
+  0,
+  -0.1
+ ],
+ "startYaw": -90,
+ "quick": false,
+ "targets": [
+  {
+   "kind": "steel10",
+   "ahead": [
+    -0.9563,
+    0.0,
+    0.2924
+   ],
+   "axis": [
+    -0.2924,
+    0.0,
+    -0.9563
+   ],
+   "parts": [
+    {
+     "node": "tgt_00_steel10_0",
+     "role": "plate",
+     "mid": [
+      3.3225,
+      1.259,
+      -0.7263
+     ],
+     "size": 0.361
+    }
+   ],
+   "at": [
+    3.4,
+    0.0,
+    -0.75
+   ]
+  },
+  {
+   "kind": "steel10",
+   "ahead": [
+    -0.9945,
+    0.0,
+    0.1045
+   ],
+   "axis": [
+    -0.1045,
+    0.0,
+    -0.9945
+   ],
+   "parts": [
+    {
+     "node": "tgt_01_steel10_0",
+     "role": "plate",
+     "mid": [
+      7.1194,
+      1.259,
+      -0.7915
+     ],
+     "size": 0.358
+    }
+   ],
+   "at": [
+    7.2,
+    0.0,
+    -0.8
+   ]
+  },
+  {
+   "kind": "steel10",
+   "ahead": [
+    -0.9994,
+    0.0,
+    -0.0349
+   ],
+   "axis": [
+    0.0349,
+    -0.0,
+    -0.9994
+   ],
+   "parts": [
+    {
+     "node": "tgt_02_steel10_0",
+     "role": "plate",
+     "mid": [
+      10.519,
+      1.259,
+      -0.5028
+     ],
+     "size": 0.358
+    }
+   ],
+   "at": [
+    10.6,
+    0.0,
+    -0.5
+   ]
+  },
+  {
+   "kind": "steel10",
+   "ahead": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "parts": [
+    {
+     "node": "tgt_03_steel10_0",
+     "role": "plate",
+     "mid": [
+      18.619,
+      1.259,
+      0.15
+     ],
+     "size": 0.357
+    }
+   ],
+   "at": [
+    18.7,
+    0.0,
+    0.15
+   ]
+  },
+  {
+   "kind": "steel10",
+   "ahead": [
+    -0.4695,
+    0.0,
+    -0.8829
+   ],
+   "axis": [
+    0.8829,
+    -0.0,
+    -0.4695
+   ],
+   "parts": [
+    {
+     "node": "tgt_04_steel10_0",
+     "role": "plate",
+     "mid": [
+      5.162,
+      1.259,
+      4.2285
+     ],
+     "size": 0.363
+    }
+   ],
+   "at": [
+    5.2,
+    0.0,
+    4.3
+   ]
+  },
+  {
+   "kind": "popper",
+   "ahead": [
+    0.766,
+    0.0,
+    -0.6428
+   ],
+   "axis": [
+    0.6428,
+    0.0,
+    0.766
+   ],
+   "parts": [
+    {
+     "node": "tgt_05_popper_0",
+     "role": "fall",
+     "mid": [
+      7.8821,
+      0.3862,
+      2.5657
+     ],
+     "size": 0.761,
+     "pivot": [
+      7.8246,
+      0.108,
+      2.6134
+     ],
+     "fall": 100
+    }
+   ],
+   "at": [
+    7.9,
+    0.0,
+    2.55
+   ]
+  },
+  {
+   "kind": "steel10",
+   "ahead": [
+    -0.8829,
+    0.0,
+    -0.4695
+   ],
+   "axis": [
+    0.4695,
+    -0.0,
+    -0.8829
+   ],
+   "parts": [
+    {
+     "node": "tgt_06_steel10_0",
+     "role": "plate",
+     "mid": [
+      10.8285,
+      1.259,
+      2.412
+     ],
+     "size": 0.363
+    }
+   ],
+   "at": [
+    10.9,
+    0.0,
+    2.45
+   ]
+  },
+  {
+   "kind": "popper",
+   "ahead": [
+    -0.829,
+    0.0,
+    -0.5592
+   ],
+   "axis": [
+    0.5592,
+    -0.0,
+    -0.829
+   ],
+   "parts": [
+    {
+     "node": "tgt_07_popper_0",
+     "role": "fall",
+     "mid": [
+      18.6185,
+      0.3862,
+      2.5609
+     ],
+     "size": 0.761,
+     "pivot": [
+      18.6817,
+      0.108,
+      2.605
+     ],
+     "fall": 100
+    }
+   ],
+   "at": [
+    18.6,
+    0.0,
+    2.55
+   ]
+  },
+  {
+   "kind": "gong",
+   "ahead": [
+    -0.8829,
+    0.0,
+    -0.4695
+   ],
+   "axis": [
+    0.4695,
+    -0.0,
+    -0.8829
+   ],
+   "parts": [
+    {
+     "node": "tgt_08_gong_0",
+     "role": "swing",
+     "mid": [
+      18.3046,
+      2.5442,
+      1.8225
+     ],
+     "size": 1.149,
+     "pivot": [
+      18.3,
+      3.0,
+      1.82
+     ],
+     "fall": 0
+    }
+   ],
+   "at": [
+    18.3,
+    3.0,
+    1.82
+   ]
+  },
+  {
+   "kind": "steel10",
+   "ahead": [
+    -0.9397,
+    0.0,
+    0.342
+   ],
+   "axis": [
+    -0.342,
+    0.0,
+    -0.9397
+   ],
+   "parts": [
+    {
+     "node": "tgt_09_steel10_0",
+     "role": "plate",
+     "mid": [
+      18.8239,
+      2.859,
+      -2.5723
+     ],
+     "size": 0.361
+    }
+   ],
+   "at": [
+    18.9,
+    1.6,
+    -2.6
+   ]
+  },
+  {
+   "kind": "rack",
+   "ahead": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "parts": [
+    {
+     "node": "tgt_10_rack_0",
+     "role": "fall",
+     "mid": [
+      16.5405,
+      4.4946,
+      2.3792
+     ],
+     "size": 0.331,
+     "pivot": [
+      16.5405,
+      4.39,
+      2.3805
+     ],
+     "fall": 84
+    },
+    {
+     "node": "tgt_10_rack_1",
+     "role": "fall",
+     "mid": [
+      16.9025,
+      4.4946,
+      2.3792
+     ],
+     "size": 0.331,
+     "pivot": [
+      16.9025,
+      4.39,
+      2.3805
+     ],
+     "fall": 84
+    },
+    {
+     "node": "tgt_10_rack_2",
+     "role": "fall",
+     "mid": [
+      17.2645,
+      4.4946,
+      2.3792
+     ],
+     "size": 0.331,
+     "pivot": [
+      17.2645,
+      4.39,
+      2.3805
+     ],
+     "fall": 84
+    },
+    {
+     "node": "tgt_10_rack_3",
+     "role": "fall",
+     "mid": [
+      17.6265,
+      4.4946,
+      2.3792
+     ],
+     "size": 0.331,
+     "pivot": [
+      17.6265,
+      4.39,
+      2.3805
+     ],
+     "fall": 84
+    },
+    {
+     "node": "tgt_10_rack_4",
+     "role": "fall",
+     "mid": [
+      17.9885,
+      4.4946,
+      2.3792
+     ],
+     "size": 0.331,
+     "pivot": [
+      17.9885,
+      4.39,
+      2.3805
+     ],
+     "fall": 84
+    },
+    {
+     "node": "tgt_10_rack_5",
+     "role": "fall",
+     "mid": [
+      18.3505,
+      4.4946,
+      2.3792
+     ],
+     "size": 0.331,
+     "pivot": [
+      18.3505,
+      4.39,
+      2.3805
+     ],
+     "fall": 84
+    }
+   ],
+   "at": [
+    17.45,
+    3.2,
+    2.42
+   ]
+  },
+  {
+   "kind": "steel10",
+   "ahead": [
+    -0.9511,
+    0.0,
+    0.309
+   ],
+   "axis": [
+    -0.309,
+    0.0,
+    -0.9511
+   ],
+   "parts": [
+    {
+     "node": "tgt_11_steel10_0",
+     "role": "plate",
+     "mid": [
+      16.5229,
+      1.259,
+      -0.925
+     ],
+     "size": 0.361
+    }
+   ],
+   "at": [
+    16.6,
+    0.0,
+    -0.95
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "id": "D1",
+   "cost": 750,
+   "kind": "swing",
+   "parts": [
+    {
+     "name": "door_D1a",
+     "hinge": [
+      14.45,
+      0.0,
+      0.99
+     ],
+     "open": -176
+    },
+    {
+     "name": "door_D1a_iron",
+     "hinge": [
+      14.45,
+      0.0,
+      0.99
+     ],
+     "open": -176
+    },
+    {
+     "name": "door_D1b",
+     "hinge": [
+      14.45,
+      0.0,
+      -0.99
+     ],
+     "open": 176
+    },
+    {
+     "name": "door_D1b_iron",
+     "hinge": [
+      14.45,
+      0.0,
+      -0.99
+     ],
+     "open": 176
+    }
+   ],
+   "bars": [
+    "bar_D1"
+   ],
+   "rect": [
+    13.9,
+    14.4,
+    -1.0,
+    1.0
+   ],
+   "at": [
+    14.15,
+    0.0
+   ],
+   "tall": 2.5
+  },
+  {
+   "id": "D3",
+   "cost": 750,
+   "kind": "swing",
+   "parts": [
+    {
+     "name": "door_D3",
+     "hinge": [
+      9.43,
+      0.0,
+      5.35
+     ],
+     "open": -176
+    },
+    {
+     "name": "door_D3_iron",
+     "hinge": [
+      9.43,
+      0.0,
+      5.35
+     ],
+     "open": -176
+    }
+   ],
+   "bars": [
+    "bar_D3",
+    "bar_D3b"
+   ],
+   "rect": [
+    9.4,
+    10.6,
+    4.6,
+    5.2
+   ],
+   "at": [
+    10.0,
+    4.9
+   ],
+   "tall": 2.1
+  },
+  {
+   "id": "D5",
+   "cost": 1000,
+   "kind": "swing",
+   "parts": [
+    {
+     "name": "door_D5",
+     "hinge": [
+      14.33,
+      0.0,
+      3.15
+     ],
+     "open": -88
+    },
+    {
+     "name": "door_D5_iron",
+     "hinge": [
+      14.33,
+      0.0,
+      3.15
+     ],
+     "open": -88
+    }
+   ],
+   "bars": [
+    "bar_D5",
+    "bar_D5b"
+   ],
+   "rect": [
+    14.3,
+    15.5,
+    2.95,
+    3.35
+   ],
+   "at": [
+    14.9,
+    3.15
+   ],
+   "tall": 2.1
+  },
+  {
+   "id": "D6",
+   "cost": 1250,
+   "kind": "swing",
+   "steel": true,
+   "parts": [
+    {
+     "name": "door_D6",
+     "hinge": [
+      9.45,
+      0.0,
+      10.12
+     ],
+     "open": 176
+    },
+    {
+     "name": "door_D6_iron",
+     "hinge": [
+      9.45,
+      0.0,
+      10.12
+     ],
+     "open": 176
+    }
+   ],
+   "bars": [],
+   "rect": [
+    9.45,
+    9.85,
+    8.95,
+    10.15
+   ],
+   "at": [
+    9.65,
+    9.55
+   ],
+   "tall": 2.1
+  },
+  {
+   "id": "S1",
+   "cost": 0,
+   "kind": "shutter",
+   "parts": [
+    {
+     "name": "door_S1",
+     "rise": 2.02
+    },
+    {
+     "name": "door_S1_iron",
+     "rise": 2.02
+    }
+   ],
+   "bars": [],
+   "rect": [
+    -0.4,
+    0.0,
+    -0.6,
+    0.6
+   ],
+   "at": [
+    -0.2,
+    0.0
+   ],
+   "tall": 2.1,
+   "power": true
+  },
+  {
+   "id": "S2",
+   "cost": 0,
+   "kind": "shutter",
+   "parts": [
+    {
+     "name": "door_S2",
+     "rise": 2.02
+    },
+    {
+     "name": "door_S2_iron",
+     "rise": 2.02
+    }
+   ],
+   "bars": [],
+   "rect": [
+    3.1,
+    4.3,
+    5.0,
+    5.3
+   ],
+   "at": [
+    3.7,
+    5.15
+   ],
+   "tall": 2.1,
+   "power": true
+  },
+  {
+   "id": "D2",
+   "cost": 1000,
+   "kind": "swing",
+   "parts": [
+    {
+     "name": "door_D2",
+     "hinge": [
+      0.38,
+      0.0,
+      -1.6
+     ],
+     "open": 147
+    },
+    {
+     "name": "door_D2_iron",
+     "hinge": [
+      0.38,
+      0.0,
+      -1.6
+     ],
+     "open": 147
+    }
+   ],
+   "bars": [
+    "bar_D2",
+    "bar_D2b"
+   ],
+   "rect": [
+    0.35,
+    1.55,
+    -1.6,
+    -1.15
+   ],
+   "at": [
+    0.95,
+    -1.375
+   ],
+   "tall": 2.1
+  },
+  {
+   "id": "D4",
+   "cost": 1000,
+   "kind": "swing",
+   "parts": [
+    {
+     "name": "door_D4",
+     "hinge": [
+      15.47,
+      0.0,
+      -3.45
+     ],
+     "open": -176
+    },
+    {
+     "name": "door_D4_iron",
+     "hinge": [
+      15.47,
+      0.0,
+      -3.45
+     ],
+     "open": -176
+    }
+   ],
+   "bars": [
+    "bar_D4",
+    "bar_D4b"
+   ],
+   "rect": [
+    14.3,
+    15.5,
+    -3.45,
+    -2.95
+   ],
+   "at": [
+    14.9,
+    -3.2
+   ],
+   "tall": 2.1
+  }
+ ],
+ "power": {
+  "at": [
+   13.55,
+   1.3,
+   9.0
+  ],
+  "lever": "power_lever",
+  "pin": [
+   13.662,
+   1.365,
+   8.998
+  ],
+  "axis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "ammo": [
+  {
+   "at": [
+    18.061,
+    0.704,
+    1.71
+   ]
+  },
+  {
+   "at": [
+    4.195,
+    0.704,
+    10.889
+   ]
+  },
+  {
+   "at": [
+    9.508,
+    0.936,
+    -7.684
+   ]
+  }
+ ],
+ "crates": [
+  {
+   "id": "rounds",
+   "at": [
+    11.75,
+    0.3,
+    8.16
+   ],
+   "lid": "scan_crate0_lid",
+   "latch": "scan_crate0_latch",
+   "hinge": [
+    11.75,
+    0.416,
+    7.928
+   ],
+   "catch": [
+    11.75,
+    0.397,
+    8.395
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "reload",
+   "at": [
+    -0.76,
+    0.3,
+    2.1
+   ],
+   "lid": "scan_crate1_lid",
+   "latch": "scan_crate1_latch",
+   "hinge": [
+    -0.528,
+    0.416,
+    2.1
+   ],
+   "catch": [
+    -0.995,
+    0.397,
+    2.1
+   ],
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "mag",
+   "at": [
+    10.3,
+    0.3,
+    -1.91
+   ],
+   "lid": "scan_crate2_lid",
+   "latch": "scan_crate2_latch",
+   "hinge": [
+    10.3,
+    0.416,
+    -1.678
+   ],
+   "catch": [
+    10.3,
+    0.397,
+    -2.145
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  }
+ ]
+}

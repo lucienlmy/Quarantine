@@ -1,0 +1,50 @@
+// Walks and turns with the pistol, headless and muted, and takes a still at moments that show how it moves: mid-stride,
+// mid-turn (the hands lead the camera), and coming up to aim.   node tools/gun-check.mjs [out folder]
+import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { dirname, extname, join, normalize, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+import { guard } from './no-pointer-lock.mjs';
+
+guard(chromium);
+const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(here, process.env.DIST ?? 'dist');
+const out = resolve(here, process.argv[2] ?? 'shots/night');
+mkdirSync(out, { recursive: true });
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream', '.ogg': 'audio/ogg' };
+const server = createServer((req, res) => {
+  let file = normalize(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+  if (!file.startsWith(root) || !existsSync(file)) return void res.writeHead(404).end();
+  res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' });
+  createReadStream(file).pipe(res);
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const browser = await chromium.launch({ executablePath: process.env.CHROME, headless: true, args: ['--mute-audio', '--ignore-gpu-blocklist', '--use-angle=d3d11', '--enable-gpu'] });
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+const problems = [];
+page.on('pageerror', (e) => problems.push(e.message));
+await page.goto(`http://127.0.0.1:${server.address().port}/?step&dpr=1&night`);
+await page.waitForFunction(() => window.__sw?.ready, null, { timeout: 60000 });
+await page.addStyleTag({ content: '#hint { display: none !important; }' });
+const run = (fn, arg) => page.evaluate(fn, arg);
+const frames = (n) => run((n) => { for (let i = 0; i < n; i++) window.__sw.tick(1 / 60); window.__sw.renderer.getContext().finish(); const { vm, rig } = window.__sw; const c = vm.hands.position.clone().applyMatrix4(window.__sw.camera.matrixWorldInverse); return `gun from lens ${c.x.toFixed(2)},${c.y.toFixed(2)},${c.z.toFixed(2)}; wall ${vm.wall.ahead.toFixed(2)} tuck ${vm.wall.tuck.toFixed(2)} close ${vm.wall.close.toFixed(2)}; sunlit ${vm.sunlit.toFixed(2)}, surroundings ${vm.level.toFixed(2)} (${vm.space}), at ${rig.pos.x.toFixed(1)},${rig.pos.z.toFixed(1)}`; }, n);
+const shot = async (name, note) => { await page.screenshot({ path: join(out, `${name}.png`) }); console.log(name, '-', note); };
+const stand = (x, z, yawDeg, pitchDeg = 0) => run(({ x, z, yawDeg, pitchDeg }) => { const { rig, input } = window.__sw; rig.keys.clear(); input.held = 0; input.latch = 0; rig.vel.set(0, 0, 0); rig.pos.set(x, 0, z); rig.yaw = (yawDeg * Math.PI) / 180; rig.pitch = (pitchDeg * Math.PI) / 180; rig.aiming = false; }, { x, z, yawDeg, pitchDeg });
+const ms = () => run(() => { const { tick, renderer } = window.__sw; renderer.getContext().finish(); const a = performance.now(); for (let i = 0; i < 20; i++) tick(1 / 60); renderer.getContext().finish(); return `${((performance.now() - a) / 20).toFixed(1)} ms a frame, exposure ${window.__sw.lens.exposure.toFixed(0)}`; });
+await stand(1.3, -0.1, -90); await frames(90); await shot('1-corridor', await ms());
+await run(() => window.__sw.rig.keys.add('KeyW')); await frames(150); await shot('2-walking', await ms());
+await stand(8.4, 0.85, -155); await frames(60); await run(() => { window.__sw.input.held = -1; }); await frames(60); await shot('3-leaning-into-the-dark-room', await ms());
+await stand(9.2, 1.9, 150); await run(() => { window.__sw.rig.aiming = true; }); await frames(90); await shot('4-dark-room-aimed', await ms());
+await run(() => window.__sw.vm.fire()); await shot('5-shot', await frames(1));
+await frames(60); await run(() => window.__sw.vm.reload()); await shot('6-reloading', await frames(26));
+await frames(120);
+await stand(15.0, 0.5, -120, 8); await frames(90); await shot('7-stair-hall', await ms());
+await stand(16.2, -2.35, -90, 12); await frames(90); await shot('8-up-the-stairs', await ms());
+await stand(15.2, -1.0, -60, -25); await frames(90); await shot('9-floor-and-chair', await ms());
+await stand(4.6, 0.3, -70); await run(() => window.__sw.vm.torch.toggle()); await frames(240); await shot('10-torch-off-moonlight', await ms());
+await run(() => window.__sw.vm.torch.toggle()); await frames(4); await shot('11-torch-coming-on', await ms());
+if (problems.length) console.log('problems:', [...new Set(problems)].slice(0, 5).join('\n'));
+await browser.close();
+server.close();

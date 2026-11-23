@@ -1,0 +1,81 @@
+{
+ "clips": {
+  "idle": {
+   "seconds": 4.333
+  },
+  "twitch": {
+   "seconds": 11.633
+  },
+  "scream": {
+   "seconds": 2.8
+  },
+  "walk": {
+   "seconds": 4.033,
+   "speed": 0.35,
+   "beat": 0.083
+  },
+  "sprint": {
+   "seconds": 0.5,
+   "speed": 6.449,
+   "beat": 0.333
+  },
+  "run": {
+   "seconds": 0.8,
+   "speed": 2.984,
+   "beat": 0.25
+  },
+  "run4": {
+   "seconds": 0.733,
+   "speed": 4.205,
+   "beat": 0.227
+  },
+  "run5": {
+   "seconds": 0.7,
+   "speed": 4.421,
+   "beat": 0.238
+  },
+  "run2": {
+   "seconds": 0.867,
+   "speed": 2.229,
+   "beat": 0.231
+  },
+  "run3": {
+   "seconds": 0.633,
+   "speed": 2.333,
+   "beat": 0.105
+  },
+  "turn180": {
+   "seconds": 0.8
+  },
+  "crawl": {
+   "seconds": 0.667,
+   "speed": 2.141,
+   "beat": 0.25
+  },
+  "lunge": {
+   "seconds": 3.7
+  },
+  "attack": {
+   "seconds": 2.633
+  },
+  "bite": {
+   "seconds": 4.167
+  },
+  "hit": {
+   "seconds": 2.0
+  },
+  "stumble": {
+   "seconds": 4.933
+  },
+  "standup": {
+   "seconds": 3.1
+  },
+  "death": {
+   "seconds": 2.967
+  },
+  "dying": {
+   "seconds": 3.333
+  }
+ },
+ "tall": 1.82
+}

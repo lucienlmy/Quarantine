@@ -1,0 +1,181 @@
+{
+ "clips": {
+  "idle": {
+   "seconds": 4.333
+  },
+  "twitch": {
+   "seconds": 11.633
+  },
+  "scream": {
+   "seconds": 2.8
+  },
+  "walk": {
+   "seconds": 4.033,
+   "speed": 0.394,
+   "beat": 0.083
+  },
+  "sprint": {
+   "seconds": 0.5,
+   "speed": 7.199,
+   "beat": 0.333
+  },
+  "run": {
+   "seconds": 0.8,
+   "speed": 3.416,
+   "beat": 0.25
+  },
+  "run4": {
+   "seconds": 0.733,
+   "speed": 4.734,
+   "beat": 0.227
+  },
+  "run5": {
+   "seconds": 0.7,
+   "speed": 4.886,
+   "beat": 0.238
+  },
+  "run2": {
+   "seconds": 0.867,
+   "speed": 2.544,
+   "beat": 0.231
+  },
+  "run3": {
+   "seconds": 0.633,
+   "speed": 2.661,
+   "beat": 0.105
+  },
+  "turn180": {
+   "seconds": 0.8
+  },
+  "crawl": {
+   "seconds": 0.667,
+   "speed": 2.405,
+   "beat": 0.25
+  },
+  "lunge": {
+   "seconds": 3.7
+  },
+  "attack": {
+   "seconds": 2.633
+  },
+  "bite": {
+   "seconds": 4.167
+  },
+  "hit": {
+   "seconds": 2.0
+  },
+  "stumble": {
+   "seconds": 4.933
+  },
+  "standup": {
+   "seconds": 3.1
+  },
+  "death": {
+   "seconds": 2.967
+  },
+  "dying": {
+   "seconds": 3.333
+  },
+  "run6": {
+   "seconds": 0.8,
+   "speed": 3.422,
+   "beat": 0.25
+  },
+  "crawl3": {
+   "speed": 0.698,
+   "seconds": 2.333,
+   "beat": 0.429
+  },
+  "crawl2": {
+   "speed": 0.491,
+   "seconds": 5.133,
+   "beat": 0.597
+  },
+  "h1": {
+   "seconds": 2.567,
+   "speed": 0.316,
+   "beat": 0.39
+  },
+  "h2": {
+   "seconds": 3.167,
+   "speed": 0.487,
+   "beat": 0.863
+  },
+  "h4": {
+   "seconds": 2.8,
+   "speed": 0.064,
+   "beat": 0.643
+  },
+  "g1": {
+   "seconds": 2.933,
+   "speed": 4.094,
+   "beat": 0.523
+  },
+  "g2": {
+   "seconds": 2.533,
+   "speed": 1.171,
+   "beat": 0.053
+  },
+  "g9": {
+   "seconds": 2.567,
+   "speed": 0.426,
+   "beat": 0.078
+  },
+  "g12": {
+   "seconds": 3.533,
+   "speed": 0.086,
+   "beat": 0.0
+  },
+  "p1": {
+   "seconds": 1.867,
+   "speed": 0.109,
+   "beat": 0.071
+  },
+  "p2": {
+   "seconds": 1.233,
+   "speed": 0.095,
+   "beat": 0.135
+  },
+  "p4": {
+   "seconds": 5.0,
+   "speed": 0.199,
+   "beat": 0.6
+  },
+  "f1": {
+   "seconds": 2.333,
+   "speed": 0.077,
+   "beat": 0.243
+  },
+  "f5": {
+   "seconds": 7.6,
+   "speed": 0.062,
+   "beat": 0.491
+  },
+  "s1": {
+   "seconds": 0.8,
+   "speed": 0.711,
+   "beat": 0.0
+  },
+  "a1": {
+   "seconds": 3.033,
+   "speed": 0.111,
+   "beat": 0.088
+  },
+  "a3": {
+   "seconds": 3.6,
+   "speed": 0.563,
+   "beat": 0.639
+  },
+  "w1": {
+   "seconds": 4.233,
+   "speed": 0.006,
+   "beat": 0.969
+  },
+  "w5": {
+   "seconds": 1.9,
+   "speed": 0.189,
+   "beat": 0.053
+  }
+ },
+ "tall": 1.95
+}
