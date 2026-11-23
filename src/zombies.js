@@ -184,6 +184,34 @@ const LIMBS = [
   ['thigh', 'LeftUpLeg', 'LeftLeg', 0.08], ['thigh', 'RightUpLeg', 'RightLeg', 0.08],
   ['shin', 'LeftLeg', 'LeftFoot', 0.06], ['shin', 'RightLeg', 'RightFoot', 0.06],
 ];
+/** Sorts a figure's skin among its limbs (z.limbs[i].skin = [{ mesh, idx }]): each point of it goes with the limb
+ * whose first bone is its strongest bone or the nearest above that, so a hand's skin is the forearm's and a foot's the
+ * shin's. Done once, from the skin's own weights, whatever pose it is in. */
+function skinOfLimbs(z) {
+  const byBone = new Map(z.limbs.map((l) => [l.a, l]));
+  const lists = new Map(z.limbs.map((l) => [l, new Map()]));
+  z.model.traverse((mesh) => {
+    if (!mesh.isSkinnedMesh) return;
+    const bones = mesh.skeleton.bones, owner = bones.map((b) => { for (let o = b; o; o = o.parent) if (byBone.has(o)) return byBone.get(o); return null; });
+    const si = mesh.geometry.attributes.skinIndex, sw = mesh.geometry.attributes.skinWeight;
+    for (let i = 0; i < si.count; i++) {
+      let best = 0, bw = -1;
+      for (let c = 0; c < 4; c++) { const w = sw.getComponent(i, c); if (w > bw) { bw = w; best = si.getComponent(i, c); } }
+      const l = owner[best];
+      if (!l) continue;
+      const m = lists.get(l);
+      if (!m.has(mesh)) m.set(mesh, [[], []]);
+      m.get(mesh)[0].push(i);
+      m.get(mesh)[1].push(best);
+    }
+  });
+  for (const [l, m] of lists) l.skin = [...m].map(([mesh, [idx, bone]]) => ({ mesh, idx: Int32Array.from(idx), bone: Uint8Array.from(bone), at: new Float32Array(idx.length * 3) }));
+  // (and each point's place as the figure was bound: what its bones turn)
+  for (const l of z.limbs) for (const part of l.skin ?? []) {
+    const pos = part.mesh.geometry.attributes.position;
+    for (let k = 0; k < part.idx.length; k++) { const i = part.idx[k]; part.at[k * 3] = pos.getX(i); part.at[k * 3 + 1] = pos.getY(i); part.at[k * 3 + 2] = pos.getZ(i); }
+  }
+}
 const AHEAD = 0.9; // how far along its way the spot is that a figure on the floor makes for (m): about its hips to its head
 /** How far a lifted recording has carried its figure by a time in it: [x, z] in metres, in the figure's own frame. */
 const travelAt = (L, t) => {
@@ -507,6 +535,7 @@ export async function createZombies({ world, rig, radiance, shells, audio }) {
       limbs: LIMBS.map(([name, a, b, r]) => ({ name, a: model.getObjectByName(`mixamorig${a}`), b: b ? model.getObjectByName(`mixamorig${b}`) : null, r: (r * info.tall) / 1.8 })).filter((l) => l.a && (l.b || l.name === 'head')),
       marks: [], // (the wounds that show on it)
     };
+    skinOfLimbs(z);
     /** Go over to a clip: `again` starts it afresh if it is already the one playing, `at` seconds into it. */
     z.play = (name, fade = 0.3, again = false, scale = 1, at = 0) => {
       const next = acts[name];
@@ -854,6 +883,11 @@ export async function createZombies({ world, rig, radiance, shells, audio }) {
   // and the head is only the head: a round past its ear is not one in it.
   const pa = new THREE.Vector3(), pb = new THREE.Vector3(), oa = new THREE.Vector3(), ba = new THREE.Vector3(), ro = new THREE.Vector3(), oc = new THREE.Vector3();
   const skin = (z, origin, dir) => {
+    const s = rods(z, origin, dir);
+    if (s) onSkin(z, s, origin, dir);
+    return s;
+  };
+  const rods = (z, origin, dir) => {
     if (!z.limbs?.length) return null;
     ro.copy(origin).addScaledVector(dir, -BACK);
     let best = null;
@@ -895,7 +929,61 @@ export async function createZombies({ world, rig, radiance, shells, audio }) {
     const baba = best.ba.dot(best.ba);
     const k = baba > 1e-8 ? THREE.MathUtils.clamp(point.clone().sub(best.pa).dot(best.ba) / baba, 0, 1) : 0;
     const normal = point.clone().sub(best.pa.clone().addScaledVector(best.ba, k)).normalize();
-    return { point, normal, bone: best.l.a, name: best.l.name, distance: Math.max(0, best.t - BACK) };
+    return { point, normal, bone: best.l.a, name: best.l.name, limb: best.l, distance: Math.max(0, best.t - BACK) };
+  };
+  // The rods are fuller than the body, and the body is not round: a wound put on a rod's skin stood off the real one by
+  // a few centimetres on the pale ones and by up to sixteen on the heavy one, or sank into it, and a head struck from
+  // above wore its wound in the air over it. So once the rods have said which part it was, the wound is put on that
+  // part's own skin as it is at this moment: of the points of its skin within a little of the round's line, the first
+  // the round comes to; and if the line passes them all by (a round that only skimmed the rod), the one nearest it.
+  const sv = new THREE.Vector3(), sd = new THREE.Vector3(), rigid = [], mm = new THREE.Matrix4();
+  const onSkin = (z, h, origin, dir) => {
+    const parts = h.limb?.skin;
+    if (!parts?.length) return;
+    ro.copy(origin).addScaledVector(dir, -BACK);
+    const WITHIN = 0.025 * (z.tall / 1.8);
+    let first = null, firstT = Infinity, near = null, nearD = Infinity;
+    // (a quick look first: each point carried by its strongest bone alone, one turn of a matrix, and only those that
+    // come within a hand's breadth of the line are worked out exactly, with every bone that moves them)
+    const QUICK = 0.1 * (z.tall / 1.8);
+    for (const { mesh, idx, bone, at } of parts) {
+      mesh.skeleton.update();
+      const bones = mesh.skeleton.bones, inv = mesh.skeleton.boneInverses;
+      rigid.length = 0;
+      for (let k = 0; k < idx.length; k++) {
+        const b = bone[k];
+        let M = rigid[b];
+        if (!M) M = rigid[b] = mm.clone().multiplyMatrices(mesh.matrixWorld, mesh.bindMatrixInverse).multiply(bones[b].matrixWorld).multiply(inv[b]).multiply(mesh.bindMatrix);
+        sv.set(at[k * 3], at[k * 3 + 1], at[k * 3 + 2]).applyMatrix4(M);
+        sd.subVectors(sv, ro);
+        const tq = sd.dot(dir);
+        if (tq <= -QUICK || sd.lengthSq() - tq * tq > QUICK * QUICK) continue;
+        mesh.getVertexPosition(idx[k], sv).applyMatrix4(mesh.matrixWorld);
+        sd.subVectors(sv, ro);
+        const t = sd.dot(dir);
+        if (t <= 0) continue;
+        const off = sd.lengthSq() - t * t;
+        if (off < WITHIN * WITHIN) {
+          if (t < firstT) { firstT = t; (first ??= new THREE.Vector3()).copy(sv); }
+        } else if (!first && off < nearD) { nearD = off; (near ??= new THREE.Vector3()).copy(sv); }
+      }
+    }
+    const at = first ?? near;
+    if (!at) return;
+    h.point.copy(at);
+    // (it faces out from the part's middle there, and a little toward where the round came from)
+    const l = h.limb;
+    l.a.getWorldPosition(pa);
+    if (l.b) {
+      l.b.getWorldPosition(pb);
+      ba.subVectors(pb, pa);
+      const k = THREE.MathUtils.clamp(sd.subVectors(at, pa).dot(ba) / Math.max(ba.dot(ba), 1e-8), 0, 1);
+      pa.addScaledVector(ba, k);
+    } else {
+      l.a.parent.getWorldPosition(pb);
+      pa.addScaledVector(pb.subVectors(pa, pb).normalize(), l.r * 0.8);
+    }
+    h.normal.subVectors(at, pa).normalize().addScaledVector(dir, -0.35).normalize();
   };
   // A wound: a wet patch of blood (a piece of a picture of it: blood.js) that stays where the round went in, and goes
   // with that part of the body whatever it does after (it is hung on the bone). It is lit as the skin round it is, by the place and by the torch, and being wet
